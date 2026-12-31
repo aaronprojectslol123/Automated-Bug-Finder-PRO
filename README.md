@@ -1,68 +1,257 @@
-# Automated Bug Finder
+# 🛡️ Automated Bug Finder 2.0 PRO
 
-An educational, passive web security review tool for systems you own or have explicit permission to assess.
+<p align="center">
+  **A Python-based Passive Web Security Assessment Tool**
+  
+  GUI • CLI • CVE Intelligence • Scan History • Reports
+</p>
 
-## What it checks
-- Common HTTP security headers
-- Cookie security attributes (Secure, HttpOnly, SameSite)
-- Server header disclosure
-- HTML indicators such as inline event handlers and `javascript:` links
-- Common database error messages (indicator only; not proof of SQL injection)
-- Same-host links, with a conservative page limit
-- Optional CVE lookup using a manually entered product and version (does not fingerprint the target)
+---
 
-## What it does not do
-This tool does not exploit vulnerabilities, send attack payloads, brute-force logins, bypass authentication, fuzz forms, or test third-party systems without permission. Findings are indicators and require manual verification.
+## 📌 Overview
 
-## Kali Linux setup
-```bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip python3-tk
-cd ~/Downloads
-unzip automated_bug_finder_kali.zip
-cd automated_bug_finder_kali
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python main.py
+Automated Bug Finder 2.0 PRO is an educational web security assessment application developed in Python.
+
+It provides a desktop dashboard and command-line interface to identify common web security misconfigurations, review findings, maintain scan history and generate security reports.
+
+**Built for authorized security testing and cybersecurity education.**
+
+## ✨ Key Features
+
+| Module | Capabilities |
+|---|---|
+| Web Scanner | Passive website security assessment |
+| Vulnerability Detection | HTTP headers, cookies and security indicators |
+| CVE Intelligence | NVD vulnerability database lookup |
+| Desktop GUI | Interactive security dashboard |
+| CLI | Command-line scanning and management |
+| Scan History | Store and compare previous scans |
+| Reporting | Export HTML, PDF and JSON reports |
+| Templates | Configurable security checks |
+
+## 🖥️ Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/overview.png)
+
+### Scan Management
+![New Scan](screenshots/new_scan.png)
+
+### Security Findings
+![Findings](screenshots/findings.png)
+
+### CVE Intelligence
+![CVE Intelligence](screenshots/cve_intelligence.png)
+
+### Scan History
+![History](screenshots/history.png)
+
+### Security Reports
+![Reports](screenshots/reports.png)
+
+## 🔍 Security Checks
+
+The scanner checks for:
+
+- Missing HTTP security headers
+- Insecure cookie attributes
+- Server information disclosure
+- HTML security indicators
+- Database error message indicators
+- Same-host website links
+- Optional product and version-based CVE lookups
+
+**Note:** Findings are indicators, not confirmed vulnerabilities. Manual verification is required.
+
+## ⚙️ Installation
+
+### System Requirements
+
+- Python 3.13
+- Windows or Kali Linux
+- Internet connection for CVE lookups
+- Python Tkinter for the desktop interface
+
+### Windows Setup
+
+**1. Clone the repository**
+
+```powershell
+git clone https://github.com/aaronprojectslol123/Automated-Bug-Finder-PRO.git
+cd Automated-Bug-Finder-PRO
 ```
 
-If the GUI does not open, check that you are using Kali's desktop session and that `python3-tk` installed successfully.
+**2. Create a virtual environment**
 
-## Windows setup
 ```powershell
 py -3.13 -m venv .venv
 .venv\Scripts\activate
+```
+
+**3. Install dependencies**
+
+```powershell
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+**4. Launch the application**
+
+```powershell
 python main.py
 ```
 
-## Safe local test
-You can test basic connectivity against a local server:
+### Kali Linux Setup
+
+**1. Install prerequisites**
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv python3-pip python3-tk
+```
+
+**2. Clone the repository**
+
+```bash
+git clone https://github.com/aaronprojectslol123/Automated-Bug-Finder-PRO.git
+cd Automated-Bug-Finder-PRO
+```
+
+**3. Configure the environment**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**4. Launch**
+
+```bash
+python main.py
+```
+
+## 💻 Command Line Interface
+
+The project also supports command-line operations.
+
+**Display available commands**
+
+```bash
+python cli.py --help
+```
+
+**Start a passive scan**
+
+```bash
+python cli.py scan --url http://127.0.0.1:8000
+```
+
+**View scan history**
+
+```bash
+python cli.py history
+```
+
+**Generate reports**
+
+```bash
+python cli.py report --format html
+python cli.py report --format pdf
+python cli.py report --format json
+```
+
+**Compare previous scans**
+
+```bash
+python cli.py compare 1 2
+```
+
+## 🧪 Testing
+
+Start a local HTTP server:
+
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
-Then enter `http://127.0.0.1:8000` in the scanner.
 
-Only scan a website or application you own or have explicit permission to test.
+Run the scanner against:
 
-## Version 2.0: command line
+```text
+http://127.0.0.1:8000
+```
+
+Run unit tests:
+
 ```bash
-python cli.py --help
-python cli.py scan --url http://127.0.0.1:8000 --mode passive
-python cli.py history
-python cli.py report --format html      # or pdf, json; --id N for an older scan
-python cli.py compare 1 2
 python -m unittest discover -s tests -v
 ```
-Run these inside the virtual environment (Python 3.13). The crawler stays on the same scheme, host and port,
-waits between requests and skips logout/delete links. Scans are stored in `reports/history.db`.
 
-## Architecture
-`gui.py` / `cli.py` -> `scanner.py` -> `crawler.py`, `detectors.py`, `template_engine.py` -> `history.py`, `reporting.py`
+## 🏗️ Project Structure
 
-## Desktop dashboard
-Run `python main.py`: Overview, New Scan, Findings, CVE Intelligence, History, Reports.
-Set the optional `NVD_API_KEY` environment variable for a higher NVD rate limit.
-Examples are in `screenshots/` and `sample_reports/` (from a local test site).
+```text
+Automated-Bug-Finder-PRO/
+│
+├── main.py
+├── gui.py
+├── cli.py
+│
+├── scanner.py
+├── crawler.py
+├── detectors.py
+├── cve_checker.py
+│
+├── dashboard.py
+├── history.py
+├── reporting.py
+├── template_engine.py
+│
+├── templates/
+│   └── checks.json
+│
+├── tests/
+│   └── test_app.py
+│
+├── screenshots/
+│
+├── sample_reports/
+│
+├── reports/
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## 🔐 Ethical Use & Disclaimer
+
+This project is intended for educational purposes and authorized security assessments.
+
+It does not perform:
+- Exploitation of vulnerabilities
+- Brute-force authentication
+- Authentication bypass
+- Attack payload injection
+- Unauthorized security testing
+
+Only scan systems you own or have explicit permission to assess.
+
+## 👨‍💻 Developer
+
+**Aaron Salvi**
+
+Project: Automated Bug Finder 2.0 PRO
+
+GitHub: [aaronprojectslol123](https://github.com/aaronprojectslol123)
+
+Repository: [Automated-Bug-Finder-PRO](https://github.com/aaronprojectslol123/Automated-Bug-Finder-PRO)
+
+---
+
+<p align="center">
+
+**AUTOMATED BUG FINDER 2.0 PRO**
+
+*Discover • Analyze • Secure*
+
+</p>
